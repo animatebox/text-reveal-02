@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Text Reveal 02</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root {
+        --page-bg: #0b0b0c;
+        --page-fg: #f3f1ec;
+        --page-muted: rgba(243, 241, 236, 0.55);
+        --page-accent: #ffffff;
+        --page-line: rgba(243, 241, 236, 0.1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+
+      html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100%;
+        color: var(--page-fg);
+        background: var(--page-bg);
+        font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .hint {
+        position: fixed;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 10;
+        margin: 0;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--page-muted);
+        pointer-events: none;
+      }
+
+      .stage {
+        width: min(880px, calc(100% - 3rem));
+        margin: 0 auto;
+        padding: 22vh 0 32vh;
+      }
+
+      .block {
+        min-height: 78vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.35rem;
+        padding: 2rem 0;
+        border-bottom: 1px solid var(--page-line);
+      }
+
+      .block:last-child {
+        border-bottom: 0;
+      }
+
+      .kicker {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--page-accent);
+      }
+
+      .ab-text-reveal-02 {
+        --ab-tr02-accent: var(--page-accent);
+        --ab-tr02-color: var(--page-fg);
+        --ab-tr02-muted: var(--page-muted);
+      }
+
+      .block--wide .ab-text-reveal-02 {
+        --ab-tr02-max-w: 22ch;
+      }
+
+      .block--article {
+        min-height: auto;
+        justify-content: flex-start;
+        padding: 18vh 0 22vh;
+        gap: 1.75rem;
+      }
+
+      .block--article .ab-text-reveal-02 {
+        --ab-tr02-max-w: 52ch;
+        --ab-tr02-size: clamp(1.05rem, 1.9vw, 1.28rem);
+        --ab-tr02-leading: 1.65;
+        --ab-tr02-tracking: 0.005em;
+        --ab-tr02-weight: 400;
+        --ab-tr02-muted: rgba(243, 241, 236, 0.72);
+        color: var(--ab-tr02-muted);
+      }
+
+      .block--article .ab-text-reveal-02 + .ab-text-reveal-02 {
+        margin-top: 0.15rem;
+      }
+
+      .article-title.ab-text-reveal-02 {
+        --ab-tr02-max-w: 18ch;
+        --ab-tr02-size: clamp(2rem, 4.5vw, 3.4rem);
+        --ab-tr02-leading: 1.08;
+        --ab-tr02-tracking: -0.025em;
+        --ab-tr02-weight: 500;
+        color: var(--page-fg);
+        margin-bottom: 0.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="hint">Scroll</p>
+
+    <div class="stage">
+      <section class="block">
+        <p class="kicker">01 — Portfolio</p>
+        <h1 class="ab-text-reveal-02" id="reveal-1">
+          Selected work we’re proud of
+        </h1>
+      </section>
+
+      <section class="block block--wide">
+        <p class="kicker">02 — Body</p>
+        <p class="ab-text-reveal-02 ab-text-reveal-02--muted" id="reveal-2">
+          Each character starts slightly dimmed and offset, then snaps into full
+          opacity as scroll progress drives the scrub.
+        </p>
+      </section>
+
+      <section class="block">
+        <p class="kicker">03 — Accent</p>
+        <h2 class="ab-text-reveal-02 ab-text-reveal-02--accent" id="reveal-3">
+          Motion tied to the scroll.
+        </h2>
+      </section>
+
+      <section class="block block--wide">
+        <p class="kicker">04 — Closing</p>
+        <h2 class="ab-text-reveal-02 ab-text-reveal-02--indent" id="reveal-4">
+          Built for dark portfolios and product stories.
+        </h2>
+        <p class="ab-text-reveal-02 ab-text-reveal-02--muted" id="reveal-5">
+          Reverse the scroll and the letters dim again — scrub keeps the reveal
+          reversible without a one-shot timeline.
+        </p>
+      </section>
+
+      <section class="block block--article">
+        <p class="kicker">05 — Longform</p>
+        <h2 class="ab-text-reveal-02 article-title" id="reveal-6">
+          Notes from a slower scroll
+        </h2>
+        <p class="ab-text-reveal-02" id="reveal-7">
+          Most portfolio pages rush the story. Headlines appear, then vanish
+          before you finish reading. A scrubbed character reveal does the
+          opposite: it asks the visitor to stay with the line, letter by letter,
+          while the scroll position itself becomes the timeline.
+        </p>
+        <p class="ab-text-reveal-02" id="reveal-8">
+          Start with a soft opacity and a slight horizontal offset. As the block
+          crosses the viewport, each glyph brightens and settles. Reverse the
+          scroll and the sentence fades again — no one-shot playhead, no locked
+          “already seen” state. The copy stays editable for editors and
+          designers who want denser paragraphs without losing motion.
+        </p>
+        <p class="ab-text-reveal-02" id="reveal-9">
+          Use longer passages for case studies, process notes, or brand essays.
+          Keep the measure comfortable, stagger tight enough that the cascade
+          feels continuous, and let the scrub lag soften the hand of the scroll.
+          When reduced motion is preferred, the same text simply appears at full
+          opacity — readable first, animated second.
+        </p>
+        <p class="ab-text-reveal-02" id="reveal-10">
+          Pair a short headline with three or four paragraphs like these to test
+          how the effect holds up beyond a single title. If the rhythm still
+          feels clear across hundreds of characters, the component is ready for
+          real editorial layouts — not just hero lines.
+        </p>
+      </section>
+    </div>
+
+    <script src="../vendor/gsap/dist/gsap.min.js"></script>
+    <script src="../vendor/gsap/dist/ScrollTrigger.min.js"></script>
+    <script src="./text-reveal-02.js"></script>
+    <script>
+      const instances = [
+        createTextReveal02("#reveal-1", {
+          stagger: 0.03,
+          scrub: 1,
+        }),
+        createTextReveal02("#reveal-2", {
+          stagger: 0.015,
+          fromOpacity: 0.1,
+          x: -5,
+        }),
+        createTextReveal02("#reveal-3", {
+          stagger: 0.04,
+          scrub: 0.8,
+        }),
+        createTextReveal02("#reveal-4", {
+          stagger: 0.025,
+        }),
+        createTextReveal02("#reveal-5", {
+          stagger: 0.012,
+          fromOpacity: 0.08,
+        }),
+        createTextReveal02("#reveal-6", {
+          stagger: 0.025,
+          scrub: 1,
+        }),
+        createTextReveal02("#reveal-7", {
+          stagger: 0.008,
+          fromOpacity: 0.08,
+          x: -4,
+          scrub: 1.1,
+        }),
+        createTextReveal02("#reveal-8", {
+          stagger: 0.007,
+          fromOpacity: 0.08,
+          x: -4,
+          scrub: 1.1,
+        }),
+        createTextReveal02("#reveal-9", {
+          stagger: 0.007,
+          fromOpacity: 0.08,
+          x: -4,
+          scrub: 1.1,
+        }),
+        createTextReveal02("#reveal-10", {
+          stagger: 0.007,
+          fromOpacity: 0.08,
+          x: -4,
+          scrub: 1.1,
+        }),
+      ];
+
+      window.addEventListener("beforeunload", () => {
+        instances.forEach((i) => i.destroy());
+      });
+    </script>
+  </body>
+</html>

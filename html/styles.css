@@ -1,0 +1,72 @@
+/**
+ * AnimateBox.dev — Text Reveal 02
+ * https://animatebox.dev
+ *
+ * Scroll-scrubbed character reveal. Theme via --ab-tr02-* variables.
+ */
+
+.ab-text-reveal-02 {
+  --ab-tr02-bg: transparent;
+  --ab-tr02-color: #f3f1ec;
+  --ab-tr02-muted: rgba(243, 241, 236, 0.55);
+  --ab-tr02-accent: #ffffff;
+  --ab-tr02-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ab-tr02-size: clamp(2.2rem, 5.6vw, 4.5rem);
+  --ab-tr02-leading: 1.05;
+  --ab-tr02-tracking: -0.025em;
+  --ab-tr02-weight: 500;
+  --ab-tr02-max-w: 16ch;
+
+  position: relative;
+  display: block;
+  max-width: var(--ab-tr02-max-w);
+  margin: 0;
+  padding: 0;
+  color: var(--ab-tr02-color);
+  background: var(--ab-tr02-bg);
+  font-family: var(--ab-tr02-font);
+  font-size: var(--ab-tr02-size);
+  font-weight: var(--ab-tr02-weight);
+  line-height: var(--ab-tr02-leading);
+  letter-spacing: var(--ab-tr02-tracking);
+  text-wrap: balance;
+}
+
+.ab-text-reveal-02__word {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.ab-text-reveal-02__char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.ab-text-reveal-02[data-reduced="true"] .ab-text-reveal-02__char {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+.ab-text-reveal-02--muted {
+  color: var(--ab-tr02-muted);
+  --ab-tr02-size: clamp(1.05rem, 2.1vw, 1.35rem);
+  --ab-tr02-leading: 1.55;
+  --ab-tr02-tracking: 0.01em;
+  --ab-tr02-weight: 400;
+  --ab-tr02-max-w: 38ch;
+}
+
+.ab-text-reveal-02--accent {
+  color: var(--ab-tr02-accent);
+}
+
+.ab-text-reveal-02--indent .ab-text-reveal-02__word:first-child {
+  padding-left: 1.25em;
+}
+
+@media (max-width: 574.98px) {
+  .ab-text-reveal-02--indent .ab-text-reveal-02__word:first-child {
+    padding-left: 0;
+  }
+}
